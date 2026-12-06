@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SipSmart | Smart Hydration</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #080d18;
+  --panel: #111b2d;
+  --panel2: #17243a;
+  --blue: #39c6ff;
+  --cyan: #67e8f9;
+  --muted: #91a3bd;
+  --white: #f4f8ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 0%, #142d4c 0%, transparent 42%),
+    var(--bg);
+  color: var(--white);
+  font-family: Inter, sans-serif;
+  padding: 35px 18px;
+}
+
+.app {
+  width: 100%;
+  max-width: 1050px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--blue); }
+
+.tagline {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+.status {
+  border: 1px solid #24516a;
+  color: var(--cyan);
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 11px;
+  background: #102536;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid #24334b;
+  margin-bottom: 25px;
+}
+
+.tab {
+  background: none;
+  border: none;
+  color: var(--muted);
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  margin: 0 0 8px;
+  letter-spacing: -1.5px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 18px;
+}
+
+.card {
+  background: linear-gradient(145deg, #14233a, #101a2b);
+  border: 1px solid #263c58;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 12px 40px #0003;
+}
+
+.card-title {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.progress-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 0;
+}
+
+.circle {
+  width: 205px;
+  height: 205px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--blue) 0% 72%, #26364d 72% 100%);
+  position: relative;
+  box-shadow: 0 0 35px #39c6ff25;
+}
+
+.circle::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  background: #111d30;
+  border-radius: 50%;
+}
+
+.circle-content {
+  position: relative;
+  text-align: center;
+}
+
+.percent {
+  font-size: 43px;
+  font-weight: 800;
+}
+
+.small-muted {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.amount {
+  font-size: 23px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+.amount span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.stat {
+  background: #0d1727;
+  border-radius: 13px;
+  padding: 16px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 22px;
+  margin-top: 8px;
+}
+
+.stat small { color: var(--muted); }
+
+.bar {
+  height: 7px;
+  background: #293950;
+  border-radius: 10px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.bar div {
+  height: 100%;
+  background: linear-gradient(90deg, #269de8, #65e8fa);
+  border-radius: 10px;
+}
+
+.feature {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #25364c;
+}
+
+.feature:last-child { border: none; }
+
+.feature-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #16334a;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.feature strong { font-size: 13px; }
+.feature p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 5px 0 0;
+}
+
+.activity-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 15px;
+  background: #0d1727;
+  padding: 17px;
+  border-radius: 13px;
+}
+
+.activity-box strong { font-size: 14px; }
+.activity-box p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.recommendation {
+  margin-top: 18px;
+  background: linear-gradient(110deg, #10334a, #142b45);
+  border: 1px solid #246082;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.recommendation strong { color: var(--cyan); }
+
+.flavor-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.flavor {
+  background: #111e31;
+  border: 1px solid #293e59;
+  border-radius: 15px;
+  padding: 18px 8px;
+  text-align: center;
+  color: var(--white);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.flavor:hover, .flavor.selected {
+  border-color: var(--blue);
+  background: #16334a;
+  transform: translateY(-3px);
+}
+
+.flavor .emoji {
+  font-size: 27px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.flavor span:last-child {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.select-message {
+  margin-top: 20px;
+  padding: 17px;
+  border-radius: 13px;
+  background: #102b3c;
+  color: var(--cyan);
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: #71849f;
+  font-size: 11px;
+  margin-top: 35px;
+  line-height: 1.7;
+}
+
+@media(max-width: 650px) {
+  body { padding: 22px 13px; }
+  .grid { grid-template-columns: 1fr; }
+  .flavor-grid { grid-template-columns: repeat(2, 1fr); }
+  .tab { padding: 13px 10px; font-size: 12px; }
+  .status { display: none; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div>
+    <div class="logo">Sip<span>Smart</span></div>
+    <div class="tagline">DRINK SMARTER. PERFORM BETTER.</div>
+  </div>
+  <div class="status">● SMART APP CONCEPT</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" onclick="showScreen('home',this)">Overview</button>
+  <button class="tab" onclick="showScreen('activity',this)">Activity</button>
+  <button class="tab" onclick="showScreen('flavors',this)">Flavors</button>
+</nav>
+
+<!-- HOME SCREEN -->
+<section id="home" class="screen active">
+  <h1>Your hydration, simplified.</h1>
+  <p class="subtitle">A smarter way to track your daily hydration goals.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">Today's hydration progress</div>
+      <div class="progress-area">
+        <div class="circle">
+          <div class="circle-content">
+            <div class="percent">72%</div>
+            <div class="small-muted">GOAL COMPLETED</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="amount">48 <span>/ 67 oz</span></div>
+      <div class="bar"><div style="width:72%"></div></div>
+
+      <div class="stats">
+        <div class="stat">
+          <small>Consumed</small>
+          <strong>48 oz</strong>
+        </div>
+        <div class="stat">
+          <small>Remaining</small>
+          <strong>19 oz</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Smart features</div>
+
+      <div class="feature">
+        <div class="feature-icon">💧</div>
+        <div>
+          <strong>Live tracking</strong>
+          <p>Monitor your water intake.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <div>
+          <strong>Personalized goals</strong>
+          <p>Adjustable hydration targets.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🔔</div>
+        <div>
+          <strong>Smart reminders</strong>
+          <p>Stay on top of your progress.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🍓</div>
+        <div>
+          <strong>Flavor control</strong>
+          <p>Choose from 10 flavor options.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITY SCREEN -->
+<section id="activity" class="screen">
+  <h1>Built around your activity.</h1>
+  <p class="subtitle">Your hydration experience can adapt to your workouts.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">Today's activity</div>
+
+      <div class="activity-box">
+        <div>
+          <strong>🏃 Running session</strong>
+          <p>Example workout · 35 minutes</p>
+        </div>
+        <strong style="color:var(--cyan)">ACTIVE</strong>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <small>Duration</small>
+          <strong>35 min</strong>
+        </div>
+        <div class="stat">
+          <small>Heart rate</small>
+          <strong>142 bpm</strong>
+        </div>
+        <div class="stat">
+          <small>Activity</small>
+          <strong>Running</strong>
+        </div>
+        <div class="stat">
+          <small>Progress</small>
+          <strong>72%</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Your smart dashboard</div>
+
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <div>
+          <strong>Activity tracking</strong>
+          <p>View your workout information.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🎯</div>
+        <div>
+          <strong>Goal adjustments</strong>
+          <p>Recommendations can reflect activity and conditions.</p>
+        </div>
+      </div>
+
+      <div class="recommendation">
+        <strong>Hydration reminder</strong>
+        <p style="font-size:12px;color:#d0e3f2;line-height:1.6">
+          Your activity has been recorded. Check your personalized hydration goal in the app.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAVOR SCREEN -->
+<section id="flavors" class="screen">
+  <h1>Make hydration your own.</h1>
+  <p class="subtitle">Explore the SipSmart flavor collection.</p>
+
+  <div class="card">
+    <div class="card-title">Choose your flavor</div>
+
+    <div class="flavor-grid">
+      <button class="flavor" onclick="selectFlavor(this,'Strawberry')">
+        <span class="emoji">🍓</span><span>Strawberry</span>
+      </button>
+      <button class="flavor" onclick="selectFlavor(this,'Watermelon')">
+        <span class="emoji">🍉</span><span>Watermelon</span>
+      </button>
+      <button class="flavor" onclick="selectFlavor(this,'Blue Raspberry')">
+        <span class="emoji">🫐</span><span>Blue Raspberry</span>
+      </button>
+      <button class="flavor" onclick="selectFlavor(this,'Lemon')">
+        <span class="emoji">🍋</span><span>Lemon</span>
+      </button>
+      <button class="flavor" onclick="selectFlavor(this,'Peach')">
+        <span class="emoji">🍑</span><span>Peach</span>
+      </button>
+      <button class="flavor" onclick="selectFlavor(this,'Mango')">
+        <span class="emoji">🥭</span><span>Mango</span>
+      </button>
+      <button class="flavor" onclick="selectFlavor(this,'Pineapple')">
+        <span class="emoji">🍍</span><span>Pineapple</span>
+      </button>
+      <button class="flavor" onclick="selectFlavor(this,'Cherry')">
+        <span class="emoji">🍒</span><span>Cherry</span>
+      </button>
+      <button class="flavor" onclick="selectFlavor(this,'Grape')">
+        <span class="emoji">🍇</span><span>Grape</span>
+      </button>
+      <button class="flavor" onclick="selectFlavor(this,'Orange')">
+        <span class="emoji">🍊</span><span>Orange</span>
+      </button>
+    </div>
+
+    <div class="select-message" id="flavorMessage">
+      Select a flavor to preview the flavor dispenser interface.
+    </div>
+  </div>
+</section>
+
+<footer>
+  SIPSMART APP CONCEPT · PROPOSED USER INTERFACE<br>
+  Demonstration prototype — features and example data are illustrative.
+</footer>
+
+</div>
+
+<script>
+function showScreen(id, button) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  button.classList.add('active');
+}
+
+function selectFlavor(button, flavor) {
+  document.querySelectorAll('.flavor').forEach(item => {
+    item.classList.remove('selected');
+  });
+
+  button.classList.add('selected');
+
+  document.getElementById('flavorMessage').textContent =
+    flavor + ' selected — flavor dispenser preview.';
+}
+</script>
+
+</body>
+</html>
